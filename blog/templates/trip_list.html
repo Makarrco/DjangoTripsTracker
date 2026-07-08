@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Заявки — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="eyebrow">Реєстр</span>
+  <h1>Усі заявки</h1>
+  <p>Повний перелік заявок на відрядження. Фільтруйте за статусом або шукайте за метою чи напрямком поїздки.</p>
+</div>
+
+<form method="GET" class="filter-bar">
+  <input type="text" name="q" placeholder="Пошук за метою або напрямком…" value="{{ request.GET.q|default:'' }}">
+  <select name="status">
+    <option value="" {% if not request.GET.status %}selected{% endif %}>Усі статуси</option>
+    <option value="PENDING" {% if request.GET.status == "PENDING" %}selected{% endif %}>На розгляді</option>
+    <option value="APPROVED" {% if request.GET.status == "APPROVED" %}selected{% endif %}>Затверджено</option>
+    <option value="REJECTED" {% if request.GET.status == "REJECTED" %}selected{% endif %}>Відхилено</option>
+  </select>
+  <button type="submit" class="btn btn-primary">Шукати</button>
+  {% if request.GET.q or request.GET.status %}
+    <a href="{% url 'trip_list' %}" class="btn">Скинути</a>
+  {% endif %}
+</form>
+
+<table class="manifest">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Мета поїздки</th>
+      <th>Напрямок</th>
+      <th>Дати</th>
+      <th>Терміновість</th>
+      <th>Статус</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for app in applications %}
+    <tr>
+      <td class="id-cell mono">#{{ app.id }}</td>
+      <td>{{ app.purpose }}</td>
+      <td>{{ app.field }}</td>
+      <td class="mono">{{ app.start_date|date:"d.m.Y" }} &rarr; {{ app.end_date|date:"d.m.Y" }}</td>
+      <td class="mono">{{ app.importance }}</td>
+      <td>
+        <span class="stamp {{ app.status|lower }}">{{ app.get_status_display }}</span>
+      </td>
+      <td><a href="{% url 'trip_detail' app.pk %}" class="btn">Відкрити</a></td>
+    </tr>
+    {% empty %}
+    <tr class="empty-row">
+      <td colspan="7">Заявок не знайдено. Спробуйте змінити фільтр або пошуковий запит.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="btn-row">
+  <a href="{% url 'trip_create' %}" class="btn btn-primary">+ Нова заявка</a>
+</div>
+{% endblock %}

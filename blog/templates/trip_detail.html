@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Заявка #{{ app.id }} — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero" style="border-bottom:none; margin-bottom:24px; padding-bottom:0;">
+  <span class="eyebrow">Заявка № {{ app.id }}</span>
+  <h1>{{ app.purpose }}</h1>
+</div>
+
+<div class="boarding-pass">
+  <div class="bp-main">
+    <div class="bp-route">{{ app.field }}</div>
+    <div class="bp-title">{{ app.description|truncatewords:14 }}</div>
+
+    <div class="bp-grid">
+      <div class="bp-field">
+        <div class="k">Дата початку</div>
+        <div class="v mono">{{ app.start_date|date:"d.m.Y H:i" }}</div>
+      </div>
+      <div class="bp-field">
+        <div class="k">Дата завершення</div>
+        <div class="v mono">{{ app.end_date|date:"d.m.Y H:i" }}</div>
+      </div>
+      <div class="bp-field">
+        <div class="k">Рівень терміновості</div>
+        <div class="v mono">{{ app.importance }} / 5</div>
+      </div>
+      <div class="bp-field">
+        <div class="k">Контакт</div>
+        <div class="v mono">{{ app.email }}</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a href="{% url 'trip_edit' app.pk %}" class="btn">Редагувати</a>
+      <a href="{% url 'trip_status' app.pk %}" class="btn">Змінити статус</a>
+      <a href="{% url 'trip_delete' app.pk %}" class="btn btn-danger">Видалити</a>
+    </div>
+  </div>
+
+  <div class="bp-divider"></div>
+
+  <div class="bp-stub">
+    <div>
+      <div class="k">Статус</div>
+      <span class="stamp {{ app.status|lower }}">{{ app.get_status_display }}</span>
+
+      <div style="margin-top:22px;">
+        <div class="k">Подано</div>
+        <div class="v">{{ app.created_date|date:"d.m.Y" }}</div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div class="k">Код заявки</div>
+        <div class="v">TRIP-{{ app.id|stringformat:"04d" }}</div>
+      </div>
+    </div>
+
+    <div class="barcode" aria-hidden="true">
+      <span style="height:100%;"></span><span style="height:60%;"></span><span style="height:90%;"></span>
+      <span style="height:40%;"></span><span style="height:75%;"></span><span style="height:100%;"></span>
+      <span style="height:55%;"></span><span style="height:85%;"></span><span style="height:30%;"></span>
+      <span style="height:95%;"></span><span style="height:65%;"></span><span style="height:80%;"></span>
+    </div>
+  </div>
+</div>
+
+<div class="section-block">
+  <h2>Історія статусів</h2>
+  {% if status_history %}
+  <ul class="timeline">
+    {% for h in status_history %}
+    <li>{{ h.prev }} &rarr; <strong>{{ h.new }}</strong><span class="ts">{{ h.changed_date|date:"d.m.Y H:i" }}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty-state">Змін статусу ще не було.</div>
+  {% endif %}
+</div>
+
+<div class="section-block">
+  <h2>Коментарі</h2>
+  {% if comments %}
+    {% for c in comments %}
+    <div class="comment-card">
+      <div class="meta">{{ c.created_date|date:"d.m.Y H:i" }}</div>
+      {{ c.text }}
+    </div>
+    {% endfor %}
+  {% else %}
+  <div class="empty-state">Коментарів ще немає. Будьте першим.</div>
+  {% endif %}
+</div>
+
+<div class="section-block">
+  <h2>Додати коментар</h2>
+  <div class="form-card">
+    <form method="POST" action="{% url 'add_comment' app.pk %}">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Надіслати</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

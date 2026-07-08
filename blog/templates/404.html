@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Сторінку не знайдено — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="gate-closed">
+  <span class="stamp rejected">Гейт закрито</span>
+  <h1>404</h1>
+  <p>Такої сторінки не існує — можливо, посилання застаріле або рейс скасовано.</p>
+  <div class="btn-row" style="justify-content:center;">
+    <a href="{% url 'index' %}" class="btn btn-primary">На головну</a>
+    <a href="{% url 'trip_list' %}" class="btn">До реєстру заявок</a>
+  </div>
+</div>
+{% endblock %}

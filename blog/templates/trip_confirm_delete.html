@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Видалити заявку — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="eyebrow">Заявка № {{ app.id }}</span>
+  <h1>Видалити цю заявку?</h1>
+  <p>Цю дію неможливо скасувати. Заявку, коментарі та історію статусів буде видалено остаточно.</p>
+</div>
+
+<div class="confirm-card">
+  <div class="app-summary">
+    #{{ app.id }} &middot; {{ app.purpose }} &middot; {{ app.field }}<br>
+    {{ app.start_date|date:"d.m.Y" }} &rarr; {{ app.end_date|date:"d.m.Y" }}
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="btn-row">
+      <button type="submit" class="btn btn-danger">Так, видалити</button>
+      <a href="{% url 'trip_detail' app.pk %}" class="btn">Скасувати</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

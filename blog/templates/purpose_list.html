@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Цілі поїздок — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="eyebrow">Довідник</span>
+  <h1>Цілі поїздок</h1>
+  <p>Категорії відряджень і кількість поданих заявок у кожній з них.</p>
+</div>
+
+<div class="purpose-grid">
+  {% for i in data %}
+  <div class="purpose-card">
+    <h3>{{ i.name }}</h3>
+    <div class="count mono">{{ i.count }} заявк{{ i.count|pluralize:"а,и,и" }}</div>
+    {% if i.id %}
+      <div class="btn-row"><a href="{% url 'purpose_detail' i.id %}" class="btn">Переглянути</a></div>
+    {% endif %}
+  </div>
+  {% empty %}
+  <div class="empty-state">Цілей поїздок ще не додано.</div>
+  {% endfor %}
+</div>
+{% endblock %}

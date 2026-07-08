@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ purpose.name }} — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="eyebrow">Ціль поїздки</span>
+  <h1>{{ purpose.name }}</h1>
+  <p>Усі заявки, подані з цією метою поїздки.</p>
+</div>
+
+<table class="manifest">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Напрямок</th>
+      <th>Дати</th>
+      <th>Терміновість</th>
+      <th>Статус</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for app in applications %}
+    <tr>
+      <td class="id-cell mono">#{{ app.id }}</td>
+      <td>{{ app.field }}</td>
+      <td class="mono">{{ app.start_date|date:"d.m.Y" }} &rarr; {{ app.end_date|date:"d.m.Y" }}</td>
+      <td class="mono">{{ app.importance }}</td>
+      <td><span class="stamp {{ app.status|lower }}">{{ app.get_status_display }}</span></td>
+      <td><a href="{% url 'trip_detail' app.pk %}" class="btn">Відкрити</a></td>
+    </tr>
+    {% empty %}
+    <tr class="empty-row">
+      <td colspan="6">Для цієї цілі поїздки ще немає заявок.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="btn-row">
+  <a href="{% url 'purpose_list' %}" class="btn">&larr; Усі цілі поїздок</a>
+</div>
+{% endblock %}

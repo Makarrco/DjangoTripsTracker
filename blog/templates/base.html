@@ -1,0 +1,39 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Business Trip Desk{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="{% url 'index' %}" class="brand">Trip<span>Desk</span></a>
+      <ul class="site-nav">
+        <li><a href="{% url 'index' %}">Огляд</a></li>
+        <li><a href="{% url 'trip_list' %}">Заявки</a></li>
+        <li><a href="{% url 'purpose_list' %}">Цілі поїздок</a></li>
+        <li><a href="{% url 'trip_create' %}">+ Нова заявка</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Trip Desk &middot; внутрішня система узгодження відряджень
+    </div>
+  </footer>
+
+</body>
+</html>

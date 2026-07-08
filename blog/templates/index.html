@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Огляд — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="eyebrow">Маніфест відряджень</span>
+  <h1>Business Trip Desk</h1>
+  <p>Подавайте заявки на відрядження, стежте за їхнім статусом і переглядайте історію узгодження — все в одному місці.</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="num">{{ total }}</div>
+    <div class="label">Усього заявок</div>
+  </div>
+  <div class="stat-card is-pending">
+    <div class="num">{{ pending }}</div>
+    <div class="label">На розгляді</div>
+  </div>
+  <div class="stat-card is-approved">
+    <div class="num">{{ approved }}</div>
+    <div class="label">Затверджено</div>
+  </div>
+  <div class="stat-card is-rejected">
+    <div class="num">{{ rejected }}</div>
+    <div class="label">Відхилено</div>
+  </div>
+</div>
+
+<div class="section-block">
+  <h2>Розділи</h2>
+  <div class="quick-links">
+    <a class="quick-link" href="{% url 'trip_list' %}">
+      <span class="eyebrow">Реєстр</span>
+      <h3>Усі заявки</h3>
+      <p>Перегляд, фільтрація за статусом і пошук за метою чи напрямком поїздки.</p>
+    </a>
+    <a class="quick-link" href="{% url 'trip_create' %}">
+      <span class="eyebrow">Нова подача</span>
+      <h3>Створити заявку</h3>
+      <p>Вкажіть мету, напрямок, дати та рівень терміновості поїздки.</p>
+    </a>
+    <a class="quick-link" href="{% url 'purpose_list' %}">
+      <span class="eyebrow">Довідник</span>
+      <h3>Цілі поїздок</h3>
+      <p>Категорії відряджень і кількість заявок у кожній з них.</p>
+    </a>
+    <a class="quick-link" href="{% url 'trip_list' %}?status=PENDING">
+      <span class="eyebrow">Черга</span>
+      <h3>На розгляді</h3>
+      <p>Заявки, що очікують рішення менеджера — {{ pending }} на разі.</p>
+    </a>
+  </div>
+</div>
+{% endblock %}

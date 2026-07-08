@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Змінити статус — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="eyebrow">Заявка № {{ app.id }}</span>
+  <h1>Змінити статус</h1>
+  <p>Поточний статус: <span class="stamp {{ app.status|lower }}">{{ app.get_status_display }}</span></p>
+</div>
+
+<div class="form-card">
+  <form method="post">
+    {% csrf_token %}
+
+    <p>
+      <label for="{{ form.status.id_for_label }}">Новий статус</label>
+      {{ form.status }}
+      {{ form.status.errors }}
+    </p>
+
+    {% if form.non_field_errors %}
+      <ul class="errorlist">
+        {% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary">Зберегти статус</button>
+      <a href="{% url 'trip_detail' app.pk %}" class="btn">Скасувати</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{% if app %}Редагування заявки{% else %}Нова заявка{% endif %} — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="eyebrow">{% if app %}Заявка № {{ app.id }}{% else %}Нова подача{% endif %}</span>
+  <h1>{% if app %}Редагувати заявку{% else %}Створити заявку на відрядження{% endif %}</h1>
+  <p>Заповніть мету, напрямок, дати й рівень терміновості поїздки. Дата завершення має бути пізніше дати початку.</p>
+</div>
+
+<div class="form-card">
+  <form method="post">
+    {% csrf_token %}
+
+    <p>
+      <label for="{{ form.purpose.id_for_label }}">Мета поїздки</label>
+      {{ form.purpose }}
+      {{ form.purpose.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.description.id_for_label }}">Опис</label>
+      {{ form.description }}
+      {{ form.description.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.field.id_for_label }}">Напрямок</label>
+      {{ form.field }}
+      {{ form.field.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.start_date.id_for_label }}">Дата початку</label>
+      {{ form.start_date }}
+      {{ form.start_date.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.end_date.id_for_label }}">Дата завершення</label>
+      {{ form.end_date }}
+      {{ form.end_date.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.importance.id_for_label }}">Рівень терміновості (1–5)</label>
+      {{ form.importance }}
+      {{ form.importance.errors }}
+    </p>
+
+    <p>
+      <label for="{{ form.email.id_for_label }}">Контактний e-mail</label>
+      {{ form.email }}
+      {{ form.email.errors }}
+    </p>
+
+    {% if form.non_field_errors %}
+      <ul class="errorlist">
+        {% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary">Зберегти заявку</button>
+      {% if app %}
+        <a href="{% url 'trip_detail' app.pk %}" class="btn">Скасувати</a>
+      {% else %}
+        <a href="{% url 'trip_list' %}" class="btn">Скасувати</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}
