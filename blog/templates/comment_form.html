@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Додати коментар — Trip Desk{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+  <span class="eyebrow">Заявка № {{ app.id }}</span>
+  <h1>Додати коментар</h1>
+</div>
+
+<div class="form-card">
+  <form method="post">
+    {% csrf_token %}
+
+    <p>
+      <label for="{{ form.text.id_for_label }}">Коментар</label>
+      {{ form.text }}
+      {{ form.text.errors }}
+    </p>
+
+    {% if form.non_field_errors %}
+      <ul class="errorlist">
+        {% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary">Зберегти коментар</button>
+      <a href="{% url 'trip_detail' app.pk %}" class="btn">Скасувати</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

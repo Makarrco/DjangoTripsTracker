@@ -66,10 +66,15 @@ def get_all(request):
     apps = Application.objects.all()
     status = request.GET.get("status")
     q = request.GET.get("q")
-    if status is not None:
+    if status:
         apps = apps.filter(status=status)
     if q:
-        apps = apps.filter(Q(purpose__name__icontains=q) | Q(field__icontains=q))
+        apps = apps.filter(
+            Q(purpose__name__icontains=q) |
+            Q(field__icontains=q) |
+            Q(description__icontains=q) |
+            Q(email__icontains=q)
+        )
     return render(request, "trip_list.html", {"applications": apps})
 
 def get_app(request, pk):
@@ -110,7 +115,7 @@ def update_app(request, pk):
         "form": form,
         "app": app,
     })
-def delete_app(request, pk):
+def delete_app_view(request, pk):
     app = get_object_or_404(Application, pk=pk)
     if request.method == "POST":
         app.delete()
@@ -118,7 +123,7 @@ def delete_app(request, pk):
     return render(request, "trip_confirm_delete.html", {
         "app": app
     })
-def change_status(request, pk):
+def change_status_view(request, pk):
     app = get_object_or_404(Application, pk=pk)
     old_status = app.status
     if request.method == "POST":
@@ -140,7 +145,7 @@ def add_comment(request, pk):
         form = CommentForm(request.POST)
         if form.is_valid():
             comment = form.save(commit=False)
-            comment.parent_id=app.id
+            comment.parent_id = app
             comment.save()
             return redirect("trip_detail", pk=app.pk)
     else:
@@ -238,7 +243,12 @@ def business_trip(request):
         if status_filter:
             apps = apps.filter(status=status_filter)
         if search:
-            apps = apps.filter(Q(purpose__icontains=search) | Q(description__icontains=search))
+            apps = apps.filter(
+                Q(purpose__name__icontains=search) |
+                Q(description__icontains=search) |
+                Q(field__icontains=search) |
+                Q(email__icontains=search)
+            )
         if sort:
             apps = apps.order_by(sort)
         serializer = AppSerializer(apps, many=True)
@@ -352,7 +362,9 @@ def search(request):
         is_deleted=False
     ).filter(
         Q(purpose__name__icontains=q) |
-        Q(description__icontains=q)
+        Q(description__icontains=q) |
+        Q(field__icontains=q) |
+        Q(email__icontains=q)
     )
     serializer = AppSerializer(apps, many=True)
     return Response(serializer.data)

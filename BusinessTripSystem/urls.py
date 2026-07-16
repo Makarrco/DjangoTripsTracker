@@ -26,8 +26,8 @@ urlpatterns = [
     path("business-trips/new/", views.add_app, name="trip_create"),
     path("business-trips/<int:pk>/", views.get_app, name="trip_detail"),
     path("business-trips/<int:pk>/edit/", views.update_app, name="trip_edit"),
-    path("business-trips/<int:pk>/delete/", views.delete_app, name="trip_delete"),
-    path("business-trips/<int:pk>/status/", views.change_status, name="trip_status"),
+    path("business-trips/<int:pk>/delete/", views.delete_app_view, name="trip_delete"),
+    path("business-trips/<int:pk>/status/", views.change_status_view, name="trip_status"),
     path("business-trips/<int:pk>/comment/", views.add_comment, name="add_comment"),
 
     path("trip-purposes/", views.purpose_list, name="purpose_list"),
@@ -36,8 +36,8 @@ urlpatterns = [
     # REST API
 
     # CRUD
-    path("api/business-trips/", views.business_trips),
-    path("api/business-trips/<int:id>/", views.business_trip),
+    path("api/business-trips/", views.business_trip),
+    path("api/business-trips/<int:id>/", views.business_trips),
     path("api/business-trips/<int:id>/put/", views.full_edit),
     path("api/business-trips/<int:id>/patch/", views.partial_edit),
     path("api/business-trips/<int:id>/delete/", views.delete_app),
